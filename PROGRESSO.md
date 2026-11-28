@@ -58,6 +58,16 @@ O que é: a função que recebe a linha digitada (`ls -la /tmp`) e devolve a lis
 - `malloc((count + 1) * sizeof(...))`: parênteses na soma (a multiplicação vem antes). Cada casa da lista é um endereço = 8 bytes.
 - O AddressSanitizer mostra `READ`/`WRITE` fora do bloco: é o primeiro lugar para olhar.
 
+## Para retomar
+
+Pergunta em aberto da parte 2: para copiar só a palavra `"-la"` do meio de `"ls  -la /tmp"`, além do **tamanho** dela, o que mais eu preciso saber?
+
+## Plano e tempo
+
+- Versão enxuta (etapas 1-4 completas; 5 só `;` `&&` `||`; 6 só `$HOME` e `$?`; 7 só Ctrl+C; 8 heredoc + histórico simples; 10 como estudo): ~2 a 3 meses.
+- Versão completa (as 10 etapas): ~5 a 6 meses.
+- Decisão: seguir a enxuta primeiro (até a Etapa 4 os dois caminhos são iguais). Com ~1 mês o shell já roda comandos, `>`, `<` e pipes.
+
 ## Dúvidas em aberto
 
 - `copiar2.c` ficou pela metade (não commitado).
