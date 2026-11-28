@@ -7,3 +7,6 @@ Treino/*
 
 # Arquivos de swap do Vim/Neovim
 *.swp
+
+# Executavel do shell gerado pelo make
+/shell
