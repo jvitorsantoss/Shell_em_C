@@ -7,7 +7,7 @@ Atualizado no fim de cada sessão.
 
 **Etapa 1: Tokenizador** (começou em 28/11/2026)
 
-**Próximo passo:** separar o código em `src/tokenizer.h` e `src/tokenizer.c` (aprender a usar arquivos `.h`) e ajustar o Makefile.
+**Próximo passo:** função que separa a linha em palavras e guarda cada uma com `malloc` num `char **` terminado em `NULL`.
 
 ## Etapa 1: Tokenizador
 
@@ -16,7 +16,7 @@ O que é: a função que recebe a linha digitada (`ls -la /tmp`) e devolve a lis
 - [x] Instalar valgrind e gdb
 - [x] Criar a estrutura de pastas (`src/`, `Makefile`)
 - [x] Função `count_words` (aprender a criar funções)
-- [ ] Separar em `tokenizer.h` e `tokenizer.c`
+- [x] Separar em `tokenizer.h` e `tokenizer.c`
 - [ ] Separar palavras por espaço, guardando cada uma com `malloc`
 - [ ] Guardar a lista de palavras num `char **` que cresce com `realloc`
 - [ ] Liberar tudo sem vazamento (valgrind limpo)
@@ -50,6 +50,8 @@ O que é: a função que recebe a linha digitada (`ls -la /tmp`) e devolve a lis
 - Função com `int` na frente precisa de `return` (imprimir não é devolver).
 - Um ponteiro calculado a partir dele mesmo (`next = next + ...`) sai correndo: calcular a partir de quem não se mexe (`line + i + 1`).
 - Se o ponteiro já aponta para a casa certa, é só `*next`, sem somar de novo.
+- `.h` = cardápio (protótipos dentro de `#ifndef`/`#define`/`#endif`); `.c` = cozinha (o código). `#include "meu.h"` para os meus, `<...>` para os do sistema.
+- No Makefile: os `.c` vão no `gcc`; os `.c` e os `.h` vão na lista do `shell:`.
 - O AddressSanitizer mostra `READ`/`WRITE` fora do bloco: é o primeiro lugar para olhar.
 
 ## Dúvidas em aberto
