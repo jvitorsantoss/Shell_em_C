@@ -7,14 +7,16 @@ Atualizado no fim de cada sessão.
 
 **Etapa 1: Tokenizador** (começou em 28/11/2026)
 
-**Próximo passo:** instalar as ferramentas (valgrind e gdb) e criar a estrutura de pastas do projeto.
+**Próximo passo:** separar o código em `src/tokenizer.h` e `src/tokenizer.c` (aprender a usar arquivos `.h`) e ajustar o Makefile.
 
 ## Etapa 1: Tokenizador
 
 O que é: a função que recebe a linha digitada (`ls -la /tmp`) e devolve a lista de palavras (`"ls"`, `"-la"`, `"/tmp"`), respeitando aspas, `\` e operadores (`|`, `||`, `&&`, `;`, `<`, `>`, `>>`, `(`, `)`).
 
-- [ ] Instalar valgrind e gdb
-- [ ] Criar a estrutura de pastas (`src/`, `Makefile`)
+- [x] Instalar valgrind e gdb
+- [x] Criar a estrutura de pastas (`src/`, `Makefile`)
+- [x] Função `count_words` (aprender a criar funções)
+- [ ] Separar em `tokenizer.h` e `tokenizer.c`
 - [ ] Separar palavras por espaço, guardando cada uma com `malloc`
 - [ ] Guardar a lista de palavras num `char **` que cresce com `realloc`
 - [ ] Liberar tudo sem vazamento (valgrind limpo)
@@ -42,6 +44,13 @@ O que é: a função que recebe a linha digitada (`ls -la /tmp`) e devolve a lis
 4. DEVOLVER: `free`
 
 **Fim de uma palavra:** a letra atual não é espaço **e** a próxima é espaço ou `\0`.
+
+## Lições da Etapa 1
+
+- Função com `int` na frente precisa de `return` (imprimir não é devolver).
+- Um ponteiro calculado a partir dele mesmo (`next = next + ...`) sai correndo: calcular a partir de quem não se mexe (`line + i + 1`).
+- Se o ponteiro já aponta para a casa certa, é só `*next`, sem somar de novo.
+- O AddressSanitizer mostra `READ`/`WRITE` fora do bloco: é o primeiro lugar para olhar.
 
 ## Dúvidas em aberto
 
