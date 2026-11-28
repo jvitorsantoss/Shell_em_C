@@ -7,7 +7,7 @@ Atualizado no fim de cada sessão.
 
 **Etapa 1: Tokenizador** (começou em 28/11/2026)
 
-**Próximo passo:** função que separa a linha em palavras e guarda cada uma com `malloc` num `char **` terminado em `NULL`.
+**Próximo passo:** parte 2 da `tokenize`: guardar cada palavra (com `malloc`) nas casas 0, 1, 2... da lista. Depois, a `free_tokens` libera as palavras e a lista.
 
 ## Etapa 1: Tokenizador
 
@@ -17,7 +17,8 @@ O que é: a função que recebe a linha digitada (`ls -la /tmp`) e devolve a lis
 - [x] Criar a estrutura de pastas (`src/`, `Makefile`)
 - [x] Função `count_words` (aprender a criar funções)
 - [x] Separar em `tokenizer.h` e `tokenizer.c`
-- [ ] Separar palavras por espaço, guardando cada uma com `malloc`
+- [x] `tokenize` parte 1: lista `char **` com `count + 1` casas e `NULL` no fim; `free_tokens` libera a lista (valgrind limpo)
+- [ ] `tokenize` parte 2: guardar cada palavra com `malloc` nas casas da lista
 - [ ] Guardar a lista de palavras num `char **` que cresce com `realloc`
 - [ ] Liberar tudo sem vazamento (valgrind limpo)
 - [ ] Reconhecer operadores (`|`, `||`, `&&`, `;`, `<`, `>`, `>>`, `(`, `)`)
@@ -52,6 +53,9 @@ O que é: a função que recebe a linha digitada (`ls -la /tmp`) e devolve a lis
 - Se o ponteiro já aponta para a casa certa, é só `*next`, sem somar de novo.
 - `.h` = cardápio (protótipos dentro de `#ifndef`/`#define`/`#endif`); `.c` = cozinha (o código). `#include "meu.h"` para os meus, `<...>` para os do sistema.
 - No Makefile: os `.c` vão no `gcc`; os `.c` e os `.h` vão na lista do `shell:`.
+- Cada função só enxerga as próprias variáveis: dentro da `free_tokens` a lista se chama `tokens` (o nome do parâmetro).
+- `free` dentro da `tokenize` antes do `return` = use-after-free. Quem libera é a `free_tokens`, depois que o `main` usou.
+- `malloc((count + 1) * sizeof(...))`: parênteses na soma (a multiplicação vem antes). Cada casa da lista é um endereço = 8 bytes.
 - O AddressSanitizer mostra `READ`/`WRITE` fora do bloco: é o primeiro lugar para olhar.
 
 ## Dúvidas em aberto
