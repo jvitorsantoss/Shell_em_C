@@ -10,3 +10,7 @@ Treino/*
 
 # Executavel do shell gerado pelo make
 /shell
+
+# Executaveis criados pelo F5 do Neovim dentro de src/ (arquivos sem extensao)
+/src/*
+!/src/*.*
