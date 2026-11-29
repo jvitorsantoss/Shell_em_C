@@ -22,14 +22,28 @@ int count_words(const char *line){
 char **tokenize(const char *line){
   int count;
   char **list;
-
+  int start, i;
+  int len;
+  
   count = (count_words(line));
   list = malloc((count + 1) * sizeof(char**));
   if(list == NULL){
     return NULL;
   }
+  
   list[count] = NULL;
   
+  for(i = 0;*(line + i) != '\0';i++){
+    if(*(line + i) != ' ' &&(i == 0 || *(line + i - 1) == ' ')){
+      start = i;
+      printf("%d\n", start);
+    }
+    if(*(line + i) != ' ' && (*(line + i + 1) == ' ' || *(line + i + 1) == '\0')){
+     len = i - start + 1;
+     printf("%d\n",len);    
+    }
+  }
+
   return list;
 }
 
