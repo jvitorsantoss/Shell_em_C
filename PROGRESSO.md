@@ -18,7 +18,7 @@ O que é: a função que recebe a linha digitada (`ls -la /tmp`) e devolve a lis
 - [x] Função `count_words` (aprender a criar funções)
 - [x] Separar em `tokenizer.h` e `tokenizer.c`
 - [x] `tokenize` parte 1: lista `char **` com `count + 1` casas e `NULL` no fim; `free_tokens` libera a lista (valgrind limpo)
-- [ ] `tokenize` parte 2: guardar cada palavra com `malloc` nas casas da lista
+- [ ] `tokenize` parte 2: guardar cada palavra com `malloc` nas casas da lista (em andamento: começo, fim e tamanho já funcionam)
 - [ ] Guardar a lista de palavras num `char **` que cresce com `realloc`
 - [ ] Liberar tudo sem vazamento (valgrind limpo)
 - [ ] Reconhecer operadores (`|`, `||`, `&&`, `;`, `<`, `>`, `>>`, `(`, `)`)
@@ -60,7 +60,23 @@ O que é: a função que recebe a linha digitada (`ls -la /tmp`) e devolve a lis
 
 ## Para retomar
 
-Pergunta em aberto da parte 2: para copiar só a palavra `"-la"` do meio de `"ls  -la /tmp"`, além do **tamanho** dela, o que mais eu preciso saber?
+**Pausa no projeto para treinar (decidido em 29/11/2026).** Travei em copiar um pedaço do meio da frase (a cópia não começa na casa 0). Plano: alguns dias de exercícios (LeetCode, lista abaixo) e depois voltar para a `tokenize`.
+
+Estado da `tokenize` (parte 2, ainda não commitada): já acha o **começo** de cada palavra (`start`), o **fim** (`i`) e o **tamanho** (`len = i - start + 1`), com `printf` de teste.
+
+Falta, dentro do `if` do fim: `malloc` de `len + 1` letras no `word` → testar `NULL` → copiar (a letra `j` do `word` vem da casa `start + j` da `line`) → `\0` na casa `len` → `list[w] = word; w++`. Depois: `free_tokens` libera cada palavra até o `NULL` e depois a lista; e o `main` imprime as palavras até o `NULL`.
+
+### Exercícios de treino (LeetCode, em C)
+1. 709. To Lower Case
+2. 58. Length of Last Word
+3. 434. Number of Segments in a String
+4. 2114. Maximum Number of Words Found in Sentences
+5. 344. Reverse String
+6. 1929. Concatenation of Array
+7. 1108. Defanging an IP Address
+8. 1816. Truncate Sentence
+9. 1528. Shuffle String
+10. 14. Longest Common Prefix
 
 ## Plano e tempo
 
