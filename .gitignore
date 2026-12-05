@@ -14,3 +14,7 @@ Treino/*
 # Executaveis criados pelo F5 do Neovim dentro de src/ (arquivos sem extensao)
 /src/*
 !/src/*.*
+
+# Executaveis do Treino1.0 (arquivos sem extensao)
+/Treino1.0/*
+!/Treino1.0/*.*
