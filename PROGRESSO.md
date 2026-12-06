@@ -78,6 +78,12 @@ Falta, dentro do `if` do fim: `malloc` de `len + 1` letras no `word` → testar 
 9. 1528. Shuffle String
 10. 14. Longest Common Prefix
 
+### Treino1.0 (desafios que juntam várias coisas), começado em 04/12/2026
+Enunciados em `Treino1.0/DESAFIOS.md`. Desafio 1: `get_word` em `Treino1.0/palavra.c` (ainda não commitado).
+- Feito: o `if` do começo de palavra, certo (`!= ' '`, `&&`, `i == 0` antes da casa `i - 1`, parênteses).
+- Próximo: trocar `temp` por duas variáveis, `count` (qual palavra é) e `start` (índice onde ela começa). Dentro do `if`: se `count == n`, `start = i`; depois `count++`.
+- Depois: contar as letras a partir do `start` até espaço ou `\0` → `malloc(len + 1)` → copiar (`copia[j] = line[start + j]`) → `\0` → `return`; `return NULL` se não achou; `main` com n = 0..3 e `free`.
+
 ## Plano e tempo
 
 - Versão enxuta (etapas 1-4 completas; 5 só `;` `&&` `||`; 6 só `$HOME` e `$?`; 7 só Ctrl+C; 8 heredoc + histórico simples; 10 como estudo): ~2 a 3 meses.
